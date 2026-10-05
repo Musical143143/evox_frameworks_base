@@ -6,4 +6,9 @@
     <!-- Whether to use LiveTap vibration.
          Devices with SI haptic motors (e.g. OnePlus) should set this to true. -->
     <bool name="config_usesLivetapVibration">false</bool>
+
+    <!-- Path to battery maximum capacity sysfs file to read real degraded capacity (FCC) -->
+    <string name="config_batteryMaximumCapacityPath" translatable="false"></string>
+    <!-- Path to battery state of health (SOH) sysfs file (e.g. 96%) -->
+    <string name="config_batterySohPath" translatable="false"></string>
 </resources>
