@@ -197,6 +197,7 @@ java_library_static {
         "vendor.evo.duckrkp-V1-java",
         "android.frameworks.vibrator-V1-java", // AIDL
         "vendor.aac.hardware.richtap.vibrator-V2-java",
+        "vendor.oplus.hardware.oplusvibrator-V2-java",
         "android.frameworks.devicestate-V1-java", // AIDL
         "android.hardware.authsecret-V1.0-java",
         "android.hardware.authsecret-V1-java",
