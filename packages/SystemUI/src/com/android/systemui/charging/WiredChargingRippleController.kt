@@ -23,6 +23,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.res.Configuration
+import android.os.UserHandle
+import android.provider.Settings
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.PointF
@@ -58,6 +60,7 @@ import kotlin.math.pow
 
 private const val MAX_DEBOUNCE_LEVEL = 3
 private const val BASE_DEBOUNCE_TIME = 2000
+private const val SETTING_CHARGING_ANIMATION_ENABLED = "charging_animation_enabled"
 
 /**
  * Controls the ripple effect that shows when wired charging begins. The ripple uses the accent
@@ -185,7 +188,20 @@ constructor(
         lastTriggerTime = now
     }
 
+    /** Honors the "Charging animation" toggle in Settings; defaults to on. */
+    private fun isRippleSettingEnabled(): Boolean {
+        return Settings.System.getIntForUser(
+            context.contentResolver,
+            SETTING_CHARGING_ANIMATION_ENABLED,
+            1,
+            UserHandle.USER_CURRENT,
+        ) == 1
+    }
+
     fun startRipple() {
+        if (!isRippleSettingEnabled()) {
+            return
+        }
         val style = ChargingStyles.selected(context)
         if (style != ChargingStyles.DEFAULT && ChargingStyles.drawn(context, style) != null) {
             startDrawn(style)
